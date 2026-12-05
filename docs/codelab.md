@@ -28,7 +28,7 @@ This codelab checks the agreement statically, in seconds.
 ## Step 1 — Get the tool
 
 ```bash
-git clone <this-repository-url> qnx-ipc-map
+git clone https://github.com/qiqii90/qnx-ipc-map qnx-ipc-map
 cd qnx-ipc-map
 python3 qnxipcmap.py --version
 python3 -m unittest discover -s tests   # 23 tests, all passing
