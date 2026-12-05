@@ -1,0 +1,36 @@
+{
+  "tool": "qnx-ipc-map",
+  "version": "1.0.0",
+  "files_scanned": 6,
+  "findings": [
+    {
+      "level": "FAIL",
+      "rule": "DANGLING_NAME_OPEN",
+      "file": "control_client.c",
+      "line": 21,
+      "message": "name_open(\"plant/senosr\") has no matching name_attach(\"plant/senosr\") anywhere in the project \u2014 the client will block or fail at runtime"
+    },
+    {
+      "level": "FAIL",
+      "rule": "DUPLICATE_ATTACH",
+      "file": "rogue_server.c",
+      "line": 23,
+      "message": "endpoint name:plant/sensor is registered by more than one file: rogue_server.c, sensor_server.c \u2014 in the QNX global namespace the registrations collide at runtime"
+    },
+    {
+      "level": "FAIL",
+      "rule": "RECEIVE_WITHOUT_REPLY",
+      "file": "sensor_server.c",
+      "line": 0,
+      "message": "file calls MsgReceive 1 time(s) but never MsgReply or MsgError \u2014 every client that sends will block forever waiting for a reply"
+    },
+    {
+      "level": "WARN",
+      "rule": "ORPHAN_NAME_ATTACH",
+      "file": "logger_server.c",
+      "line": 27,
+      "message": "name_attach(\"plant/logger\") is registered but no file in the project opens it \u2014 dead server, or a client that lives outside this tree"
+    }
+  ],
+  "verdict": "BROKEN"
+}

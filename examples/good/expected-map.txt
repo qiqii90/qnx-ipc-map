@@ -1,0 +1,27 @@
+QNX IPC TOPOLOGY
+================
+files scanned: 6 (5 with main())
+
+ENDPOINTS (registered servers)
+  name:plant/logger            <- logger_server.c:25
+  name:plant/sensor            <- sensor_server.c:29
+
+EDGES (client -> server)
+  monitor_client.c --plant/logger--> logger_server.c
+  control_client.c --plant/sensor--> sensor_server.c
+  monitor_client.c --plant/sensor--> sensor_server.c
+
+PER-FILE IPC SUMMARY
+  control_client.c [process]
+    MsgSend=1
+  heartbeat.c [process]
+    ChannelCreate=1, ChannelDestroy=2, ConnectAttach=1, MsgReceivePulse=1
+    pulse code PULSE_CODE_HEARTBEAT = 5
+  logger_server.c [process]
+    MsgReceive=1, MsgReply=1
+  monitor_client.c [process]
+    MsgSend=2
+  plant.h
+  sensor_server.c [process]
+    MsgReceive=1, MsgReply=2, MsgError=1
+    pulse code PULSE_CODE_SAMPLE = 7

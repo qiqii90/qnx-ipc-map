@@ -1,0 +1,17 @@
+digraph qnx_ipc {
+  rankdir=LR;
+  node [shape=box];
+  "control_client.c" [shape=box];
+  "heartbeat.c" [shape=box];
+  "logger_server.c" [shape=box];
+  "monitor_client.c" [shape=box];
+  "plant.h" [shape=ellipse];
+  "sensor_server.c" [shape=box];
+  "ep:name:plant/logger" [shape=diamond, label="name:plant/logger"];
+  "logger_server.c" -> "ep:name:plant/logger" [style=dashed];
+  "ep:name:plant/sensor" [shape=diamond, label="name:plant/sensor"];
+  "sensor_server.c" -> "ep:name:plant/sensor" [style=dashed];
+  "control_client.c" -> "ep:name:plant/sensor";
+  "monitor_client.c" -> "ep:name:plant/sensor";
+  "monitor_client.c" -> "ep:name:plant/logger";
+}
